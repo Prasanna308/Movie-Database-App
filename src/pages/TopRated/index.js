@@ -1,16 +1,22 @@
 import {useEffect, useState} from 'react'
 import MovieCard from '../../components/MovieCard'
+import Pagination from '../../components/Pagination'
 
 const TopRated = () => {
   const [movies, setMovies] = useState([])
+  const [page, setPage] = useState(1)
 
   useEffect(() => {
-    fetch(
-      'https://api.themoviedb.org/3/movie/top_rated?api_key=YOUR_API_KEY&language=en-US&page=1',
+    getMovies()
+  }, [page])
+
+  const getMovies = async () => {
+    const response = await fetch(
+      `https://api.themoviedb.org/3/movie/top_rated?api_key=YOUR_API_KEY&language=en-US&page=${page}`,
     )
-      .then(res => res.json())
-      .then(data => setMovies(data.results))
-  }, [])
+    const data = await response.json()
+    setMovies(data.results)
+  }
 
   return (
     <div>
@@ -19,6 +25,8 @@ const TopRated = () => {
       {movies.map(each => (
         <MovieCard key={each.id} movie={each} />
       ))}
+
+      <Pagination page={page} setPage={setPage} />
     </div>
   )
 }

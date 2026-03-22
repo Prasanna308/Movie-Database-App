@@ -1,12 +1,18 @@
 const Pagination = ({page, setPage}) => (
-  <div className="pagination">
-    <button onClick={() => setPage(page - 1)} disabled={page === 1}>
+  <div>
+    <button
+      type="button"
+      onClick={() => setPage(page - 1)}
+      disabled={page === 1}
+    >
       Prev
     </button>
 
-    <span>{page}</span>
+    <p>{page}</p>
 
-    <button onClick={() => setPage(page + 1)}>Next</button>
+    <button type="button" onClick={() => setPage(page + 1)}>
+      Next
+    </button>
   </div>
 )
 
